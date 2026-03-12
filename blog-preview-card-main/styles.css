@@ -1,56 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@500;800&display=swap');
+
+:root {
+    --yellow: hsl(47, 88%, 63%);
+    --white: hsl(0, 0%, 100%);
+    --gray-500: hsl(0, 0%, 42%);
+    --gray-950: hsl(0, 0%, 7%);
+    --bg: #e0e8f9;
+}
+
 main {
     display: flex;
     flex-direction: column;
     width: 100vw;
-    height: 100vh;
+    min-height: 100vh;
     justify-content: center;
     align-items: center;
 }
 
 body {
     margin: 0;
-    font-family: 'Outfit', sans-serif;
-    background-color: #e0e8f9;
+    font-family: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--gray-950);
+    background-color: var(--yellow);
 }
 
 .card {
-    flex-grow: 1;
     width: 300px;
-    background-color: #f8fafc;
+    background-color: var(--white);
     display: flex;
     justify-content: center;
     align-items: center;
-    border-radius: 5%;
+    border-radius: 12px;
     flex-direction: column;
+    padding: 1rem;
+    box-shadow: 0 6px 18px rgba(27, 41, 70, 0.08);
 }
 
-.qr-code {
+.article-image {
     display: flex;
-    justify-content: flex-start;
-    flex-direction: column;
-    align-items: center;
+    justify-content: center;
     margin-top: 1em;
     padding-left: 1em;
     padding-right: 1em;
 }
-.qr-code img { 
+.article-image img { 
     width: 100%;
     height: auto;
+    display: block;
+    border-radius: 12px;
+}
+
+.button {
+    background-color: var(--yellow);
+    color: var(--white);
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    margin-top: 0.5rem;
+}
+.info {
+    text-align: left;
+    margin-top: 1em;
     display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    border-radius: 5%;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding-left: 1em;
+    padding-right: 1em;
 }
 
 .info {
+    gap: 0.5rem;
+}
+
+.info h3 {
+    font-size: 1.25rem;
+    margin: 0;
+    font-weight: 800;
+    color: var(--gray-950);
+}
+
+.info p {
+    font-size: 1rem;
+    color: var(--gray-500);
+    margin: 0.25rem 0 0 0;
+    white-space: pre-line;
+}
+
+.author {
+    font-size: 0.875rem;
+    color: var(--gray-500);
+    margin-top: 0.5rem;
+}
+
+
+.attribution {
     text-align: center;
-    margin-top: 1em;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding-left: 1em;
-    padding-right: 1em;
+    font-size: 0.75rem;
+    color: var(--gray-500);
+    margin-top: 1rem;
 }
 
 
@@ -60,5 +111,39 @@ body {
     .card {
         width: 350px;
     }
+    .info h3 {
+        font-size: 1.5rem;
+    }
+}
+
+/* Interactive states: hover and keyboard focus for accessibility */
+a {
+    color: var(--gray-950);
+    text-decoration: none;
+    transition: color .18s ease, transform .12s ease;
+    cursor: pointer;
+}
+
+a:hover,
+a:active {
+    color: var(--yellow);
+    text-decoration: underline;
+}
+
+a:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+.card:focus-within {
+    box-shadow: 0 10px 30px rgba(27, 41, 70, 0.12);
+    transform: translateY(-2px);
+}
+
+.attribution a:hover,
+.attribution a:focus-visible {
+    color: var(--gray-950);
+    text-decoration: underline;
 }
     
